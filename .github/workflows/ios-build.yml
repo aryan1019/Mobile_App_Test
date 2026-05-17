@@ -5,7 +5,8 @@ on:
 
 jobs:
   build-ios:
-    runs-on: macos-14 # Uses GitHub's free virtual Mac runner
+    # runs-on: macos-14 # Uses GitHub's free virtual Mac runner
+    runs-on: macos-15
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
