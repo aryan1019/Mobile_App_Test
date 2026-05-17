@@ -24,8 +24,8 @@ jobs:
 
       - name: Build iOS App (Simulator Target)
         run: |
-          xcodebuild -workspace ios/*.xcworkspace \
-                     -scheme $(ls ios/*.xcworkspace | xargs basename -s .xcworkspace) \
+          xcodebuild -workspace ios/MyDash.xcworkspace \
+                     -scheme MyDash \
                      -sdk iphonesimulator \
                      -configuration Debug \
                      CODE_SIGNING_ALLOWED=NO \
@@ -35,4 +35,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ios-simulator-build
-          path: ~/Library/Developer/Xcode/DerivedData/
+          path: ios/build/Build/Products/Debug-iphonesimulator/MyDash.app
