@@ -1,0 +1,37 @@
+name: iOS Build
+on:
+  push:
+    branches: [ main ] # Triggers build every time you push to main branch
+
+jobs:
+  build-ios:
+    runs-on: macos-14 # Uses GitHub's free Mac runner
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Install CocoaPods
+        run: cd ios && pod install
+
+      - name: Build iOS App Simulator Target
+        run: |
+          xcodebuild -workspace ios/*.xcworkspace \
+                     -scheme $(ls ios/*.xcworkspace | xargs basename -s .xcworkspace) \
+                     -sdk iphonesimulator \
+                     -configuration Debug \
+                     CODE_SIGNING_ALLOWED=NO \
+                     build
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-simulator-build
+          path: ~/Library/Developer/Xcode/DerivedData/
